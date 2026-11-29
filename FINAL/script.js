@@ -3,8 +3,13 @@
             const attended = parseInt(document.getElementById('attendedClasses').value);
             const required = parseFloat(document.getElementById('requiredPercentage').value);
 
-            if (!total || !attended || !required) {
+            if (isNaN(total) || isNaN(attended) || isNaN(required)) {
                 showNotification('⚠️ Please fill in all fields!', 'warning');
+                return;
+            }
+
+            if (total < 1 || attended < 0 || required <= 0 || required > 100) {
+                showNotification('❌ Total classes must be at least 1 and required % between 1 and 100!', 'error');
                 return;
             }
 
