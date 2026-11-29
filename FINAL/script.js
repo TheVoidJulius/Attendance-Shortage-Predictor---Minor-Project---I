@@ -74,12 +74,8 @@
             if (currentPercent >= required) {
                 // Calculate how many classes can be missed
                 let canMiss = 0;
-                for (let i = 0; i <= total; i++) {
-                    if (((attended / (total + i)) * 100) >= required) {
-                        canMiss = i;
-                    } else {
-                        break;
-                    }
+                while (((attended / (total + canMiss + 1)) * 100) >= required) {
+                    canMiss++;
                 }
 
                 predictions += `
@@ -101,6 +97,15 @@
                 predictions += `<span class="status-badge safe">You're doing great! Keep it up! 🌟</span>`;
 
             } else {
+                if (required >= 100) {
+                    // A missed class can never be made up, so 100% is out of reach
+                    predictions += `
+                    <div class="prediction-item">
+                        <span class="prediction-label">📚 Classes to Attend for 75%</span>
+                        <span class="prediction-value">Not reachable</span>
+                    </div>
+                `;
+                } else {
                 // Calculate classes needed
                 let classesNeeded = 0;
                 let tempAttended = attended;
@@ -127,6 +132,7 @@
                         <span class="prediction-value">${daysNeeded} days</span>
                     </div>
                 `;
+                }
 
                 // Percentage shortage
                 const shortage = (required - currentPercent).toFixed(2);
