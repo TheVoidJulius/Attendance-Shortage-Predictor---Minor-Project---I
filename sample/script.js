@@ -3,7 +3,7 @@ function calculateAttendance() {
             const attended = parseInt(document.getElementById('attendedClasses').value);
             const required = parseFloat(document.getElementById('requiredPercentage').value);
 
-            if (!total || !attended || !required) {
+            if (!total || isNaN(attended) || !required) {
                 showNotification('⚠️ Please fill in all fields!', 'warning');
                 return;
             }
