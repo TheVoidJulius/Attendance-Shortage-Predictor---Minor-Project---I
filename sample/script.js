@@ -95,6 +95,14 @@ function calculateAttendance() {
 
                 predictions += `<span class="status-badge safe">You're doing great! Keep it up! 🌟</span>`;
 
+            } else if (required >= 100) {
+                // A missed class can never be made up, so 100% is out of reach
+                predictions += `
+                    <div class="prediction-item">
+                        <span class="prediction-label">📚 Classes to Attend (100%)</span>
+                        <span class="prediction-value">Not reachable</span>
+                    </div>
+                `;
             } else {
                 // Calculate classes needed
                 let classesNeeded = 0;
